@@ -25,6 +25,24 @@
     };
   };
 
+  services.upower = {
+    enable = true;
+
+    # UPower requires low > critical > action, or it silently falls back to its
+    # built-in 20/5/2 defaults. services.upower doesn't check that but maybe it
+    # should? TODO think if that could be a nixpkgs contribution ^^
+    percentageLow = 50;
+    percentageCritical = 45;
+    percentageAction = 40;
+    criticalPowerAction = "PowerOff";
+  };
+
+  # The upstream upower.service is WantedBy=graphical.target but that's useless
+  # on a headless laptop-server :/ That's something that could also be handled
+  # at `services.upower` level because we know if the machine we're configuring
+  # is headless or not. TODO maybe another nixpkgs contribution?
+  systemd.services.upower.wantedBy = ["multi-user.target"];
+
   # This is needed because otherwise systemd-logind spams the journal with:
   # Requested suspend operation not supported, ignoring.
   services.logind.settings.Login = {

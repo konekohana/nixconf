@@ -1,6 +1,3 @@
-# todo
-# udev rule for shutdown on battery low
-#   https://superuser.com/a/1850835
 {pkgs, ...}: {
   imports = [
     ./backup-target.nix
