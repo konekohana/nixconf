@@ -1,3 +1,8 @@
+# TODO: look into root encryption using TPM. Not that I really need it for
+# baobab but it would be cool. Clevis seems to be the tool for that?
+# https://github.com/latchset/clevis
+# https://wiki.archlinux.org/title/Clevis
+# https://nixos.org/manual/nixos/stable/#module-boot-clevis
 {pkgs, ...}: {
   imports = [
     ./backup-target.nix
