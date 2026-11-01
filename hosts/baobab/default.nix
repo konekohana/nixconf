@@ -6,6 +6,7 @@
 {pkgs, ...}: {
   imports = [
     ./backup-target.nix
+    ./boot-assesment.nix
     ./hardware.nix
     ./netdata.nix
     ./power.nix
