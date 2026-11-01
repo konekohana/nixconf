@@ -6,8 +6,8 @@
     ./backup-target.nix
     ./hardware.nix
     ./netdata.nix
+    ./power.nix
     ./ssh.nix
-    ./tlp.nix
   ];
 
   networking.hostName = "baobab";
@@ -17,21 +17,6 @@
 
   networking.firewall.enable = false;
   services.fail2ban.enable = true;
-
-  systemd.sleep.settings.Sleep = {
-    AllowSuspend = false;
-    AllowHibernation = false;
-    AllowHybridSleep = false;
-    AllowSuspendThenHibernate = false;
-  };
-
-  # This is needed because otherwise systemd-logind spams the journal with:
-  # Requested suspend operation not supported, ignoring.
-  services.logind.settings.Login = {
-    HandleLidSwitch = "ignore";
-    HandleLidSwitchExternalPower = "ignore";
-    HandleLidSwitchDocked = "ignore";
-  };
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;

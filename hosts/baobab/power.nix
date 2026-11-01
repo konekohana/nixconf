@@ -1,4 +1,11 @@
 {...}: {
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = false;
+    AllowHibernation = false;
+    AllowHybridSleep = false;
+    AllowSuspendThenHibernate = false;
+  };
+
   services.tlp = {
     enable = true;
     settings = {
@@ -16,5 +23,13 @@
       START_CHARGE_THRESH_BAT0 = 60;
       STOP_CHARGE_THRESH_BAT0 = 80;
     };
+  };
+
+  # This is needed because otherwise systemd-logind spams the journal with:
+  # Requested suspend operation not supported, ignoring.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
   };
 }
