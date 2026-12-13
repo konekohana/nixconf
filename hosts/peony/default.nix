@@ -8,7 +8,11 @@
 #   https://autoeq.app/
 #   basically I want to copy the easyeffects setup I had in Arch
 # fwupd https://wiki.archlinux.org/title/Framework_Laptop_13_(AMD_Ryzen_7040_Series)#Firmware
-{pkgs, ...}: {
+{
+  pkgs,
+  sable,
+  ...
+}: {
   imports = [
     ./backup-target.nix
     ./docker.nix
@@ -153,6 +157,7 @@
     pi-coding-agent
     python3
     rustc
+    sable.packages.x86_64-linux.sable-desktop
     signal-desktop
     spotify
     stockfish

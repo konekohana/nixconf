@@ -9,6 +9,7 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    sable.url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/latest";
   };
 
   outputs = {
@@ -19,11 +20,15 @@
     nix-darwin,
     home-manager,
     nix-index-database,
+    sable,
     ...
   }: {
     nixosConfigurations = {
       peony = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit nixpkgs;};
+        specialArgs = {
+          inherit nixpkgs;
+          inherit sable;
+        };
         system = "x86_64-linux";
         modules = [
           hosts/peony
