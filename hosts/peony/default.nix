@@ -150,6 +150,7 @@
     lm_sensors
     losslesscut-bin
     mesen
+    mise
     nixd
     nix-index
     obsidian
